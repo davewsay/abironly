@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Terms & Conditions</title>
+
+<style>
+body {
+  margin: 0;
+  background: #0f0f0f;
+  color: white;
+  font-family: monospace;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hidden { display: none; }
+
+.terms-wrapper {
+  max-width: 700px;
+  width: 90%;
+  background: #151515;
+  border: 1px solid #333;
+  border-radius: 20px;
+  padding: 30px;
+  animation: fadeUp 0.6s ease;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.doc-label {
+  text-align: center;
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: #888;
+}
+
+h1 {
+  text-align: center;
+  margin: 10px 0 0;
+}
+
+h2 {
+  text-align: center;
+  color: #ff4d6d;
+  margin-bottom: 20px;
+}
+
+.intro {
+  font-size: 13px;
+  color: #aaa;
+  margin-bottom: 20px;
+}
+
+.terms-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.term {
+  display: flex;
+  gap: 10px;
+  background: #1e1e1e;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid #333;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.term:hover {
+  background: #2a2a2a;
+}
+
+.term input {
+  transform: scale(1.3);
+  cursor: pointer;
+}
+
+button {
+  margin-top: 25px;
+  width: 100%;
+  padding: 14px;
+  font-size: 18px;
+  border-radius: 999px;
+  border: none;
+  background: #ff4d6d;
+  color: white;
+  font-weight: bold;
+  opacity: 0.4;
+  cursor: not-allowed;
+  transition: all 0.3s;
+}
+
+button.enabled {
+  opacity: 1;
+  cursor: pointer;
+}
+
+button.enabled:hover {
+  transform: scale(1.05);
+}
+
+#termsHint {
+  text-align: center;
+  font-size: 11px;
+  color: #777;
+  margin-top: 10px;
+}
+
+.footer {
+  text-align: center;
+  font-size: 10px;
+  color: #666;
+  margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="terms-wrapper" id="termsPage">
+
+  <p class="doc-label">Official Document</p>
+  <h1>Terms & Conditions</h1>
+  <h2>of Being My Valentine ;p</h2>
+
+  <p class="intro">
+    By proceeding, you my love agree to the following
+    non-negotiable bch ntfahmo, legally binding (by love) terms:
+  </p>
+
+  <div class="terms-list">
+    <label class="term"><input type="checkbox"><span><b>§1.</b> Unlimited kisses ki ntla9aw no exceptions.</span></label>
+    <label class="term"><input type="checkbox"><span><b>§2.</b> mandatory good morning and goodnight texts uhem.</span></label>
+    <label class="term"><input type="checkbox"><span><b>§3.</b> U forgive me for all the times i hurt u</span></label>
+    <label class="term"><input type="checkbox"><span><b>§4.</b> No taking a break from me .</span></label>
+    <label class="term"><input type="checkbox"><span><b>§5.</b> We always forgive and communicate .</span></label>
+    <label class="term"><input type="checkbox"><span><b>§6.</b> GET MARRIED.</span></label>
+    <label class="term"><input type="checkbox"><span><b>§7.</b> we togather forever. </span></label>
+  </div>
+
+  <button id="acceptTermsBtn" disabled>I Accept All Terms </button>
+  <p id="termsHint">(You must accept all terms to continue )</p>
+
+  <p class="footer">
+    Document ref: 2025/07-∞ • Effective immediately • No appeals allowed
+  </p>
+
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const checkboxes = document.querySelectorAll(".terms-list input");
+  const acceptBtn = document.getElementById("acceptTermsBtn");
+  const hint = document.getElementById("termsHint");
+
+  checkboxes.forEach(cb => {
+    cb.addEventListener("change", () => {
+      const allChecked = [...checkboxes].every(c => c.checked);
+      if (allChecked) {
+        acceptBtn.disabled = false;
+        acceptBtn.classList.add("enabled");
+        hint.style.display = "none";
+      }
+    });
+  });
+
+  acceptBtn.addEventListener("click", () => {
+    alert("NEXT PAGE → W2A5IRAN THE GIFT");
+    window.location.href = "letter.html";
+  });
+});
+</script>
+
+</body>
+</html>

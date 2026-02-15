@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Love Letter</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+/* ---------------- BODY ---------------- */
+body {
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: hsl(0,0%,5%);
+  font-family: monospace; /* same as error & terms pages */
+  color: white;
+  overflow: hidden;
+}
+
+/* ---------------- SCANLINES ---------------- */
+.scanlines {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(255,255,255,0.03) 2px,
+      rgba(255,255,255,0.03) 4px
+    );
+  opacity: 0.08;
+}
+
+/* ---------------- LETTER CONTAINER ---------------- */
+.letter-container {
+  max-width: 700px;
+  width: 90%;
+  background: #151515;
+  border: 1px solid #333;
+  border-radius: 20px;
+  padding: 30px;
+  animation: fadeUp 0.6s ease;
+  text-align: left;
+  line-height: 1.6;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------------- HEADINGS ---------------- */
+h1 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: hsl(340,82%,62%);
+}
+
+h2 {
+  text-align: center;
+  color: hsl(20,90%,70%);
+  margin-bottom: 25px;
+  font-weight: normal;
+  font-size: 1.3rem;
+}
+
+/* ---------------- PARAGRAPHS ---------------- */
+p {
+  margin-bottom: 15px;
+  font-size: 1rem;
+  color: #ccc;
+}
+
+/* ---------------- SIGNATURE ---------------- */
+.signature {
+  margin-top: 25px;
+  text-align: right;
+  color: hsl(340,82%,62%);
+  font-weight: bold;
+}
+</style>
+</head>
+<body>
+<div class="scanlines"></div>
+
+<div class="letter-container">
+  <h1>To My pretty abir,</h1>
+  <h2>Happy Valentine's Day 3mry</h2>
+
+  <p>tbh 3mry i dont need a special day to tell you how much you mean to me, how much i love u and wanna be with u, bc u.mean the world to me and i would say that over and over non stop .</p>
+
+  <p>u always make my days better without even trying. ur smile ur giggles ur laugh that pretty face literally kolesh fik is enough to do so, and being m3ak and calling u is my favorite thing to do thats why i wanna marry u and spend the rest od my life m3ak .</p>
+
+  <p>Thank you for being you and for being here for me just known i will be here for u all the time too ,thank ufor being perfectly beautiful just know that i would never let go of u ,i would never replace you or think of doing so. 
+     i wouldn't trade a single second with you for the world.</p>
+     <p>because ever since i laid my eyes on YOU WERE THE ONLY WOMAN IN THIS WORLD FORME</p>
+
+  <p>today and every day, you are my valentine and nmout 3lik ana . 💕</p>
+
+  <p class="signature">
+    Forever yours,<br>
+    &lt;Daoud!&gt;
+  </p>
+</div>
+</body>
+</html>

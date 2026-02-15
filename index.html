@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ABIRRRRRR :3 will you be my valentine?</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+/* ---------------- BODY ---------------- */
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: hsl(0,0%,5%);
+  font-family: monospace; /* matches error & terms pages */
+  color: white;
+  overflow: hidden;
+}
+
+/* ---------------- SCANLINES ---------------- */
+.scanlines {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(255,255,255,0.03) 2px,
+      rgba(255,255,255,0.03) 4px
+    );
+  opacity: 0.08;
+}
+
+/* ---------------- CONTAINER ---------------- */
+.container {
+  text-align: center;
+  max-width: 500px;
+  animation: glitchText 1s infinite;
+}
+
+h1 {
+  font-size: 2.8rem;
+  color: hsl(340,82%,62%);
+  margin-bottom: 30px;
+}
+
+@keyframes glitchText {
+  0% { transform: translate(0,0); }
+  20% { transform: translate(-1px, 1px); }
+  40% { transform: translate(1px, -1px); }
+  60% { transform: translate(-1px, 1px); }
+  80% { transform: translate(1px, -1px); }
+  100% { transform: translate(0,0); }
+}
+
+/* ---------------- BUTTONS ---------------- */
+.buttons {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+button {
+  padding: 12px 28px;
+  font-size: 1rem;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: monospace; /* matches other pages */
+}
+
+#yesBtn {
+  background-color: hsl(340,82%,62%);
+  color: white;
+}
+
+#yesBtn:hover {
+  background-color: hsl(340,90%,50%);
+}
+
+#noBtn {
+  background-color: hsl(0,0%,10%);
+  color: hsl(340,82%,62%);
+  border: 2px solid hsl(340,82%,62%);
+  position: relative;
+}
+</style>
+</head>
+<body>
+<div class="scanlines"></div>
+
+<div class="container" id="main">
+  <h1>ABIRRRRRR :3 will you be my Valentine? :3</h1>
+  <div class="buttons">
+    <button id="yesBtn">Yes</button>
+    <button id="noBtn">No</button>
+  </div>
+</div>
+
+<script>
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+
+let noClickCount = 0;
+let yesScale = 1;
+
+// Messages for "No" button
+const noMessages = [
+  "raki sur?",
+  "hmm think about it…",
+  "ABIR ARE U FR?",
+  "last chance...",
+  "asa7bi 7lfolek!!!",
+  "u hate me atp..."
+];
+
+// NO button click behavior
+noBtn.addEventListener("click", () => {
+  noClickCount++;
+  yesScale += 0.25;
+  yesBtn.style.transform = `scale(${yesScale})`;
+  const msgIndex = Math.min(noClickCount - 1, noMessages.length - 1);
+  noBtn.textContent = noMessages[msgIndex];
+});
+
+// NO button dodge on hover after few clicks
+noBtn.addEventListener("mouseenter", () => {
+  if(noClickCount > 2){
+    const x = Math.random() * 150 - 75;
+    const y = Math.random() * 100 - 50;
+    noBtn.style.transform = `translate(${x}px, ${y}px)`;
+  }
+});
+
+// YES button click → DIRECTLY TO ERROR PAGE
+yesBtn.addEventListener("click", () => {
+  window.location.href = "val_err.html"; // <-- your error page
+});
+</script>
+</body>
+</html>
